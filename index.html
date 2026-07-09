@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eterno Incanto</title>
+    <!-- Font romantico e sinuoso -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Scritta Luminescente -->
+    <h1 id="glowing-text">Per l'amore della mia vita, bellissima sempre sei</h1>
+
+    <!-- Canvas per le fiamme rotanti ad onda -->
+    <canvas id="fiamme-canvas"></canvas>
+
+    <!-- Contenitore della Rosa Pulsante (ispirata a rose-1.jpg) -->
+    <div class="rose-container">
+        <svg viewBox="0 0 400 500" class="rose-svg">
+            <defs>
+                <!-- Sfumature per i petali (Cremisi profondo, Rosso vivo, Luci vellutate) -->
+                <radialGradient id="dark-petal" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ff0033"/>
+                    <stop offset="70%" stop-color="#80001c"/>
+                    <stop offset="100%" stop-color="#3a0007"/>
+                </radialGradient>
+                <linearGradient id="bright-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff3355"/>
+                    <stop offset="50%" stop-color="#d90429"/>
+                    <stop offset="100%" stop-color="#660011"/>
+                </linearGradient>
+                <!-- Sfumature per foglie e gambo di rose-1.jpg -->
+                <linearGradient id="stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1e3f20"/>
+                    <stop offset="50%" stop-color="#345e37"/>
+                    <stop offset="100%" stop-color="#142b16"/>
+                </linearGradient>
+                <radialGradient id="leaf-grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#3a6b40"/>
+                    <stop offset="70%" stop-color="#224426"/>
+                    <stop offset="100%" stop-color="#162e19"/>
+                </radialGradient>
+            </defs>
+
+            <!-- IL GAMBO E LE FOGLIE (Disposti come in foto) -->
+            <g id="stem-and-leaves">
+                <!-- Gambo ricurvo -->
+                <path d="M 200,260 Q 210,380 230,450" fill="none" stroke="url(#stem-grad)" stroke-width="8" stroke-linecap="round"/>
+                <!-- Spina sul gambo -->
+                <path d="M 218,370 L 232,375 L 219,382 Z" fill="url(#stem-grad)"/>
+                
+                <!-- Foglie di sinistra (grandi e rivolte in basso) -->
+                <path d="M 195,280 C 130,270 90,320 100,370 C 130,370 170,330 198,295 Z" fill="url(#leaf-grad)" stroke="#162e19" stroke-width="1"/>
+                <path d="M 198,295 C 140,310 110,370 120,420 C 150,400 180,360 203,315 Z" fill="url(#leaf-grad)" stroke="#162e19" stroke-width="1"/>
+                
+                <!-- Foglie di destra ed elementi secondari -->
+                <path d="M 210,310 C 260,290 290,320 280,360 C 250,370 220,350 208,322 Z" fill="url(#leaf-grad)" stroke="#162e19" stroke-width="1"/>
+                <path d="M 215,340 C 270,340 300,390 290,430 C 250,430 220,395 218,355 Z" fill="url(#leaf-grad)" stroke="#162e19" stroke-width="1"/>
+                <path d="M 205,270 C 235,230 265,220 285,250 C 265,270 230,280 207,272 Z" fill="url(#leaf-grad)" stroke="#162e19" stroke-width="1"/>
+            </g>
+
+            <!-- IL SBOCCIO DELLA ROSA (Livelli di petali sovrapposti tridimensionali) -->
+            <g id="rose-head" transform="translate(0, -10)">
+                <!-- Petali esterni di fondo (effetto velluto scuro della foto) -->
+                <path d="M 130,190 C 100,120 200,90 210,140 C 220,90 310,110 280,180 C 310,240 230,280 200,270 C 160,280 100,240 130,190 Z" fill="url(#dark-petal)"/>
+                
+                <!-- Petali laterali larghi -->
+                <path d="M 135,180 C 110,140 170,120 190,150 C 170,200 140,230 135,180 Z" fill="url(#bright-petal)"/>
+                <path d="M 275,180 C 300,140 240,120 220,150 C 240,200 270,230 275,180 Z" fill="url(#bright-petal)"/>
+                
+                <!-- Calice inferiore protettivo -->
+                <path d="M 150,220 C 150,270 250,270 260,220 C 230,265 170,265 150,220 Z" fill="url(#dark-petal)"/>
+                
+                <!-- Cuore centrale avvolto della rosa -->
+                <path d="M 170,160 C 160,130 240,130 230,160 C 240,190 160,190 170,160 Z" fill="url(#bright-petal)"/>
+                <path d="M 180,155 C 185,140 220,140 220,155 C 220,175 180,175 180,155 Z" fill="url(#dark-petal)"/>
+                
+                <!-- Petali interni protettivi incrociati -->
+                <path d="M 190,150 Q 200,135 210,150 Q 200,170 190,150 Z" fill="url(#bright-petal)"/>
+                <path d="M 160,175 C 180,160 220,160 240,175 C 210,210 180,210 160,175 Z" fill="url(#bright-petal)"/>
+                <path d="M 175,170 C 190,185 210,185 225,170 C 210,195 190,195 175,170 Z" fill="url(#dark-petal)"/>
+            </g>
+        </svg>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

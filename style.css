@@ -1,0 +1,104 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #000000; /* Sfondo completamente scuro richiesto */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Great Vibes', cursive;
+}
+
+/* Canvas delle fiamme in secondo piano */
+#flame-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- LA SCRITTA LUMINESCENTE --- */
+#glowing-text {
+    position: absolute;
+    top: 8%;
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    font-size: 3.5rem;
+    color: #ffffff;
+    margin: 0;
+    z-index: 10;
+    letter-spacing: 1px;
+    /* Intensa luminescenza amorosa ad ampio spettro (Rosa, Rosso e Oro) */
+    text-shadow: 
+        0 0 10px #ff0055, 
+        0 0 20px #ff0055, 
+        0 0 40px #ff3300, 
+        0 0 70px #ffaa00;
+    animation: textVibration 2s infinite alternate ease-in-out;
+}
+
+/* --- LA ROSA PULSANTE --- */
+.rose-container {
+    position: relative;
+    width: 380px;
+    height: 480px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Animazione di pulsazione continua e morbida */
+    animation: rosePulse 3s infinite alternate ease-in-out;
+    filter: drop-shadow(0 0 25px rgba(217, 4, 41, 0.4));
+}
+
+.rose-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   ANIMAZIONI CSS
+   ========================================= */
+
+/* Pulsazione vitale della rosa */
+@keyframes rosePulse {
+    0% {
+        transform: scale(0.96);
+    }
+    100% {
+        transform: scale(1.04);
+    }
+}
+
+/* Vibrazione energetica della luce del testo */
+@keyframes textVibration {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff3300;
+    }
+    100% {
+        transform: scale(1.02);
+        text-shadow: 0 0 15px #ff007f, 0 0 30px #ff0033, 0 0 60px #ffaa00, 0 0 100px #ff0055;
+    }
+}
+
+/* Adattamento reattivo per smartphone */
+@media (max-width: 500px) {
+    #glowing-text {
+        font-size: 2rem;
+        top: 10%;
+    }
+    .rose-container {
+        width: 280px;
+        height: 380px;
+        margin-top: 60px;
+    }
+}
